@@ -67,7 +67,10 @@ import BlogPostsClient from "@/components/blog/BlogPosts.client";
       <div class="main-container py-12 md:py-20 px-4">
         <Typo variant="h2" color="primary" class="mb-8">Side projects</Typo>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {projects.map((project) => <ProjectCard {...project} />)}
+          {projects.slice(0, 5).map((project) => <ProjectCard {...project} />)}
+        </div>
+        <div class="mt-8 text-center">
+          <a href="/projects" class="inline-block rounded-md border border-primary px-6 py-3 font-primary text-primary transition-colors hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">View more projects →</a>
         </div>
       </div>
     </div>

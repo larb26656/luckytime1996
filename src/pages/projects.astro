@@ -1,0 +1,21 @@
+---
+import FreeStyleLayout from "@/layouts/FreeStyleLayout.astro";
+import NavigationBar from "@/components/navigation-bar/NavigationBar.astro";
+import Footer from "@/components/Footer.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
+import Typo from "@/components/typo/Typo.astro";
+import { projects } from "@/data/projects";
+---
+
+<FreeStyleLayout title="Side projects" description="A collection of side projects by Luckytime1996.">
+  <NavigationBar />
+  <main class="min-h-dvh pt-[var(--navbar-height)]">
+    <div class="main-container py-12 md:py-20 px-4">
+      <Typo variant="h1" color="primary" class="mb-8">Side projects</Typo>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {projects.map((project) => <ProjectCard {...project} />)}
+      </div>
+    </div>
+  </main>
+  <Footer />
+</FreeStyleLayout>
