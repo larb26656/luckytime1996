@@ -27,9 +27,7 @@ const { title, link, description, image, tags = [] } = Astro.props;
     )
   }
   <Typo variant="h3" color="primary" class="mb-2">
-    <a href={link || "#"} class="hover:underline">
-      {title}
-    </a>
+    {link ? <a href={link} class="hover:underline">{title}</a> : title}
   </Typo>
   <Typo variant="normal" color="dark" class="mb-3 flex-grow">{description}</Typo
   >
