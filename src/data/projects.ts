@@ -7,6 +7,40 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: "Auto Podcast",
+    description:
+      "Turn a written dialogue into a podcast with multiple speakers and text-to-speech providers.",
+    tags: ["TypeScript", "Python", "TTS", "CLI tool"],
+  },
+  {
+    title: "My Feed",
+    description:
+      "A self-hosted reader that brings RSS feeds and saved links together in one place.",
+    link: "https://github.com/larb26656/my-feed",
+    tags: ["Go", "React", "SQLite", "RSS"],
+  },
+  {
+    title: "Event Tape",
+    description:
+      "Record application events and explore their timing and payloads on a local timeline.",
+    link: "https://github.com/larb26656/event-tape",
+    tags: ["TypeScript", "Node.js", "Developer tools"],
+  },
+  {
+    title: "Cloudy",
+    description:
+      "An AI agent sidekick for chat, ideas, memories, and artifacts.",
+    link: "https://github.com/larb26656/cloudy",
+    tags: ["TypeScript", "React", "AI agent"],
+  },
+  {
+    title: "Dev Utility",
+    description:
+      "A collection of developer tools for generating, transforming, and looking up data.",
+    link: "https://github.com/larb26656/dev-utility",
+    tags: ["TypeScript", "React", "Developer tools"],
+  },
+  {
     title: "JWT Factory",
     description:
       "A simple CLI tool to sign and decode JWT tokens, with optional support for templates.",
