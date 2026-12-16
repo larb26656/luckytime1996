@@ -8,6 +8,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: "Auto Podcast",
+    link: "https://github.com/larb26656/auto-podcast",
     description:
       "Turn a written dialogue into a podcast with multiple speakers and text-to-speech providers.",
     tags: ["TypeScript", "Python", "TTS", "CLI tool"],
