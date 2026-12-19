@@ -26,27 +26,27 @@ const notes: {
     label: "Experience",
     body: "8 + Years\nof building\nsoftware.",
     rotate: -1,
-    desktopClassName: "lg:absolute lg:left-[384px] lg:top-2.5",
+    desktopClassName: "lg:absolute lg:left-[392px] lg:top-2.5",
   },
   {
     color: "peach",
     label: "What I care about",
     body: "Clean architecture\nReliable systems\nUseful software",
     rotate: 4,
-    desktopClassName: "lg:absolute lg:left-[78px] lg:top-[142px]",
+    desktopClassName: "lg:absolute lg:left-[78px] lg:top-[146px]",
   },
   {
     color: "cream",
     label: "Currently exploring",
     body: "AI agents\nCreative coding\nAutomation",
     rotate: -1,
-    desktopClassName: "lg:absolute lg:left-[300px] lg:top-[140px]",
+    desktopClassName: "lg:absolute lg:left-[300px] lg:top-[144px]",
   },
 ];
 
 export function AboutNotes() {
   return (
-    <div className="relative mx-auto flex w-full max-w-[580px] flex-wrap justify-center gap-4 lg:mx-0 lg:block lg:h-[276px] lg:w-[572px] lg:max-w-none">
+    <div className="relative mx-auto flex w-full max-w-[580px] flex-wrap justify-center gap-4 lg:mx-0 lg:block lg:h-[284px] lg:w-[580px] lg:max-w-none">
       {notes.map((note) => (
         <StickyNote
           key={note.color}

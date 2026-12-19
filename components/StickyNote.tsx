@@ -39,7 +39,7 @@ export function StickyNote({
   return (
     <article
       className={[
-        "flex w-[178px] flex-col rounded-[2px] shadow-[1px_2px_4px_rgba(0,0,0,0.12)]",
+        "flex h-[121px] w-[178px] flex-col rounded-[2px] shadow-[1px_2px_4px_rgba(0,0,0,0.12)]",
         colorClassName[color],
         className,
       ]
@@ -48,9 +48,9 @@ export function StickyNote({
       style={style}
     >
       <div className={`h-[20px] w-full ${headerClassName[color]}`} />
-      <div className="p-3">
-        <p className="font-sans text-xs uppercase text-muted">{label}</p>
-        <div className="mt-2 font-sans text-base font-bold leading-5 whitespace-pre-line text-ink">
+      <div className="px-3 py-2">
+        <p className="font-sans text-xs uppercase leading-4 text-muted">{label}</p>
+        <div className="mt-1.5 font-sans text-base font-bold leading-5 whitespace-pre-line text-ink">
           {children}
         </div>
       </div>

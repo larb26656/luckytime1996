@@ -3,6 +3,40 @@ import { Button } from "@/components/Button";
 import { HeroLanyard } from "@/components/HeroLanyard";
 import Lanyard from "@/components/Lanyard/Lanyard";
 import { SectionHeader } from "@/components/SectionHeader";
+import { SideProjectCard } from "@/components/SideProjectCard";
+
+const sideProjects = [
+  {
+    title: "My feed",
+    description:
+      "A self-hosted reader that brings RSS Sources and links you collect into one place. Read Entries, track what is unread, and bookmark favorites in Saved.",
+    imageSrc: "/projects/my-feed.png",
+    imageAlt: "My feed showing the main reading stream and Source navigation",
+    tags: ["React", "Go", "Self-hosted"],
+    demoHref: "https://my-feed.luckytime1996.dev",
+    githubHref: "https://github.com/larb26656/my-feed",
+  },
+  {
+    title: "Adventurez",
+    description:
+      "A text-based learning site that turns courses into adventures, with cheatsheets and field notes you can follow as you go.",
+    imageSrc: "/projects/adventurez.png",
+    imageAlt: "Adventurez homepage with a ship illustration and course list",
+    tags: ["React", "Astro", "Self-hosted"],
+    demoHref: "https://adventurez.luckytime1996.dev",
+    githubHref: "https://github.com/larb26656/adventurez",
+  },
+  {
+    title: "Dev utility",
+    description:
+      "A powerful developer utility application that provides a collection of essential tools for developers",
+    imageSrc: "/projects/dev-utility.png",
+    imageAlt: "Dev utility home screen with hash and text tools",
+    tags: ["React"],
+    demoHref: "https://utility.luckytime1996.dev",
+    githubHref: "https://github.com/larb26656/dev-utility",
+  },
+];
 
 export default function Home() {
   return (
@@ -34,7 +68,7 @@ export default function Home() {
           <HeroLanyard />
         </section>
 
-        <section className="py-20">
+        <section className="py-12">
           <SectionHeader
             label="01 / TECHNICAL PROFILE"
             action={
@@ -56,13 +90,28 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="flex items-center justify-center h-[412px]">
+            <div className="flex h-auto items-center justify-center py-4 lg:h-[412px] lg:py-0">
               <AboutNotes />
             </div>
           </div>
         </section>
 
-        {/* Hero อยู่ตรงนี้ */}
+        <section id="projects" className="py-12">
+          <SectionHeader
+            label="02 / Things I've made"
+            action={
+              <Button href="#" variant="secondary">
+                View all
+              </Button>
+            }
+          />
+
+          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {sideProjects.map((project) => (
+              <SideProjectCard key={project.title} {...project} />
+            ))}
+          </div>
+        </section>
       </main>
     </>
   );
