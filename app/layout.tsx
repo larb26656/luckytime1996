@@ -10,6 +10,7 @@ const inter = Inter({
 
 const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin"],
+  weight: ["400", "700"],
   display: "swap",
   variable: "--font-ibm-plex-sans",
 });

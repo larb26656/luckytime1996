@@ -23,6 +23,11 @@ body {
   --color-note-blue: #c0d5e3;
   --color-note-peach: #e9c0ac;
   --color-note-cream: #e8e3d6;
+  --color-note-yellow-dark: #dac67c;
+  --color-note-sage-dark: #a6b7a1;
+  --color-note-blue-dark: #adc0cc;
+  --color-note-peach-dark: #d2ad9b;
+  --color-note-cream-dark: #d1ccc1;
   --color-background: var(--color-canvas);
   --color-foreground: var(--color-ink);
 
