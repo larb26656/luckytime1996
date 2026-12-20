@@ -38,11 +38,12 @@ body {
 
   --text-heading: 2.5rem;
   --text-heading--line-height: normal;
+  --text-heading--letter-spacing: -0.07em;
   --text-heading--font-weight: 900;
 
-  --text-title: 2rem;
-  --text-title--line-height: normal;
-  --text-title--font-weight: 900;
+  --text-label-heading: 1rem;
+  --text-label-heading--line-height: normal;
+  --text-label-heading--font-weight: 900;
 
   --text-body: 0.875rem;
   --text-body--line-height: normal;

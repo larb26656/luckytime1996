@@ -32,7 +32,7 @@ export function SideProjectCard({
         />
       </div>
 
-      <h3 className="mt-6 font-display text-title text-ink">{title}</h3>
+      <h3 className="mt-6 text-heading font-display text-ink">{title}</h3>
 
       {tags.length > 0 ? (
         <ul className="mt-3 flex flex-wrap gap-2">

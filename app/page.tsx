@@ -4,6 +4,7 @@ import { HeroLanyard } from "@/components/HeroLanyard";
 import Lanyard from "@/components/Lanyard/Lanyard";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SideProjectCard } from "@/components/SideProjectCard";
+import { Timeline } from "@/components/Timeline";
 
 const sideProjects = [
   {
@@ -35,6 +36,27 @@ const sideProjects = [
     tags: ["React"],
     demoHref: "https://utility.luckytime1996.dev",
     githubHref: "https://github.com/larb26656/dev-utility",
+  },
+];
+
+const timelines = [
+  {
+    duration: "2023 - Present",
+    title: "Solution Architect & Development Director",
+    description:
+      "Design software architecture and lead the development team, turning business requirements into reliable systems.",
+  },
+  {
+    duration: "2020 - 2023",
+    title: "Senior Full Stack Developer",
+    description:
+      "Built and maintained web applications across the frontend and backend, working with the team to deliver business features.",
+  },
+  {
+    duration: "2017 - 2020",
+    title: "Full Stack Developer",
+    description:
+      "Developed web applications and APIs, gaining hands-on experience across the full software development lifecycle.",
   },
 ];
 
@@ -111,6 +133,19 @@ export default function Home() {
               <SideProjectCard key={project.title} {...project} />
             ))}
           </div>
+        </section>
+
+        <section className="py-12">
+          <SectionHeader
+            label="03 / Experience & Timeline "
+            action={
+              <Button href="#" variant="secondary">
+                View CV
+              </Button>
+            }
+          />
+
+          <Timeline items={timelines} />
         </section>
       </main>
     </>
