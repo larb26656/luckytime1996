@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
 import { StickyNote } from "@/components/StickyNote";
+
+export const metadata: Metadata = {
+  title: "StickyNote preview",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 const notes = [
   {

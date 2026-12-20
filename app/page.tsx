@@ -1,13 +1,28 @@
 import { AboutNotes } from "@/components/AboutNotes";
 import { Button } from "@/components/Button";
+import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import { HeroLanyard } from "@/components/HeroLanyard";
-import Lanyard from "@/components/Lanyard/Lanyard";
 import { Navbar } from "@/components/Navbar";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SideProjectCard } from "@/components/SideProjectCard";
 import { LandingTicker } from "@/components/TextLoop/LandingTicker";
 import { Timeline } from "@/components/Timeline";
+import { siteDescription, siteName, siteUrl } from "@/lib/site";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: siteName,
+  url: siteUrl,
+  jobTitle: "Full Stack Developer",
+  description: siteDescription,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bangkok",
+  },
+  sameAs: ["https://github.com/larb26656"],
+};
 
 const sideProjects = [
   {
@@ -44,28 +59,40 @@ const sideProjects = [
 
 const timelines = [
   {
-    duration: "2023 - Present",
+    duration: "2024 - Present",
     title: "Solution Architect & Development Director",
     description:
-      "Design software architecture and lead the development team, turning business requirements into reliable systems.",
+      "Design system architecture and lead the development team, turning business requirements into reliable systems while improving development practices and delivery.",
   },
   {
-    duration: "2020 - 2023",
+    duration: "2021 - 2024",
     title: "Senior Full Stack Developer",
     description:
-      "Built and maintained web applications across the frontend and backend, working with the team to deliver business features.",
+      "Built and maintained web and mobile applications, designed APIs, and improved the team's development workflow with CI/CD and automated testing.",
   },
   {
-    duration: "2017 - 2020",
-    title: "Full Stack Developer",
+    duration: "2019 - 2021",
+    title: "Junior Full Stack Developer",
     description:
-      "Developed web applications and APIs, gaining hands-on experience across the full software development lifecycle.",
+      "Developed web applications, APIs, and mobile apps for logistics and other business operations using Angular, Spring Boot, and Flutter.",
+  },
+  {
+    duration: "2018",
+    title: "Junior Java Developer",
+    description:
+      "Developed backend functionality and integrated APIs for mobile applications, including employee services, authentication, and notifications.",
   },
 ];
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Navbar />
       <main>
         <div className="mx-auto w-full px-6 md:px-8 max-w-content">
@@ -103,7 +130,7 @@ export default function Home() {
             <div className="grid items-start gap-10 lg:grid-cols-[minmax(22rem,1fr)_auto] lg:gap-8">
               <div>
                 <h2 className="font-display text-heading text-ink">
-                  A little about me.
+                  About me.
                 </h2>
 
                 <p className="mt-6 max-w-[280px] font-sans text-body text-muted">
@@ -118,7 +145,10 @@ export default function Home() {
             </div>
           </section>
 
-          <section id="projects" className="scroll-mt-24 py-8 md:py-10 lg:py-12">
+          <section
+            id="projects"
+            className="scroll-mt-24 py-8 md:py-10 lg:py-12"
+          >
             <SectionHeader
               label="02 / Things I've made"
               action={
@@ -135,7 +165,10 @@ export default function Home() {
             </div>
           </section>
 
-          <section id="experience" className="scroll-mt-24 py-8 md:py-10 lg:py-12">
+          <section
+            id="experience"
+            className="scroll-mt-24 py-8 md:py-10 lg:py-12"
+          >
             <SectionHeader
               label="03 / Experience & Timeline "
               action={
@@ -148,6 +181,8 @@ export default function Home() {
             <Timeline items={timelines} />
           </section>
         </div>
+
+        <ContactSection />
       </main>
       <Footer />
     </>

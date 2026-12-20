@@ -1,0 +1,14 @@
+/about / 301
+/about/ / 301
+/projects /#projects 301
+/projects/ /#projects 301
+/blog https://blog.luckytime1996.dev/blog/ 301
+/blog/ https://blog.luckytime1996.dev/blog/ 301
+/blog/* https://blog.luckytime1996.dev/blog/:splat 301
+/article https://blog.luckytime1996.dev/article/ 301
+/article/ https://blog.luckytime1996.dev/article/ 301
+/article/* https://blog.luckytime1996.dev/article/:splat 301
+/bite https://blog.luckytime1996.dev/bite/ 301
+/bite/ https://blog.luckytime1996.dev/bite/ 301
+/bite/* https://blog.luckytime1996.dev/bite/:splat 301
+/rss.xml https://blog.luckytime1996.dev/rss.xml 301

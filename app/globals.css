@@ -5,6 +5,47 @@ body {
   overflow-x: clip;
 }
 
+.connect-hand-left {
+  --connect-shift: -3rem;
+}
+
+.connect-hand-right {
+  --connect-shift: 3rem;
+}
+
+@media (min-width: 80rem) {
+  .connect-hand-left {
+    --connect-shift: -5rem;
+  }
+
+  .connect-hand-right {
+    --connect-shift: 5rem;
+  }
+}
+
+@keyframes connect-hand-in {
+  from {
+    transform: translateX(var(--connect-shift));
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .connect-hand-left,
+  .connect-hand-right {
+    transform: translateX(var(--connect-shift));
+  }
+
+  #contact[data-entered="true"] .connect-hand-left,
+  #contact[data-entered="true"] .connect-hand-right {
+    transform: translateX(0);
+    animation: connect-hand-in 0.8s ease-out both;
+  }
+}
+
 @theme inline static {
   --font-sans: var(--font-ibm-plex-sans);
   --font-display: var(--font-inter);
