@@ -182,17 +182,10 @@ export default function Home() {
               />
             </div>
 
-            <div className="relative mb-8 flex items-center lg:hidden">
-              <h2 className="font-display text-[clamp(2.5rem,11vw,3rem)] leading-none font-black tracking-[-0.07em] text-ink">
+            <div className="mb-8">
+              <h2 className="font-display text-[clamp(2.5rem,11vw,3rem)] leading-none font-black tracking-[-0.07em] text-ink lg:text-heading lg:tracking-normal">
                 My journey.
               </h2>
-              <div aria-hidden="true" className="relative ml-4 h-12 w-12 shrink-0 rotate-12 bg-[#fff1ba] shadow-md">
-                <span className="absolute -top-1.5 left-3 h-3 w-7 bg-[#edc6c5]/80" />
-                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.2" className="absolute inset-2 h-8 w-8">
-                  <path d="M16 12C10 4 5 10 10 15C2 17 5 23 12 21C11 29 17 30 18 22C24 28 29 23 23 18C31 14 27 8 20 12C19 5 13 5 16 12Z" />
-                  <path d="M17 20l-2 7" />
-                </svg>
-              </div>
             </div>
             <Timeline items={timelines} />
             <Button href="#" variant="secondary" className="mt-3 flex h-12 w-full justify-center !text-base lg:hidden">

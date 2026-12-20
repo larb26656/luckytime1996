@@ -19,8 +19,8 @@ function TimelineEntry({
 }) {
   return (
     <li className="relative flex gap-4 pb-7 pl-6 lg:ml-32 lg:gap-6 lg:pb-0 lg:pl-0">
-      <p className={`absolute left-6 top-0 font-pixel text-base leading-5 lg:static lg:w-27 lg:shrink-0 lg:whitespace-nowrap lg:font-sans lg:text-body lg:leading-normal lg:text-muted ${isCurrent ? "rounded-full bg-[#fff1ba] px-2 lg:rounded-none lg:bg-transparent lg:px-0" : ""}`}>
-        {item.duration}
+      <p className="absolute left-6 top-0 font-pixel text-base leading-5 lg:static lg:w-27 lg:shrink-0 lg:whitespace-nowrap lg:font-sans lg:text-body lg:leading-normal lg:text-muted">
+        <span className={isCurrent ? "rounded-full bg-[#fff1ba] px-2" : undefined}>{item.duration}</span>
       </p>
 
       <div
