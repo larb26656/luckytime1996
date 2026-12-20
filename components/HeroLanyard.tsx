@@ -47,8 +47,8 @@ export function HeroLanyard() {
   const [still, setStill] = useState(false);
 
   return (
-    <div className="relative mx-auto h-[520px] w-full lg:mx-0 lg:h-[400px] lg:w-[320px]">
-      <div className="absolute inset-0 z-10 -inset-x-120 lg:-top-24 lg:-bottom-20">
+    <div className="relative order-first mx-auto h-[520px] w-full lg:order-last lg:mx-0 lg:h-[400px] lg:w-[320px]">
+      <div className="absolute inset-0 z-10 -inset-x-120 -top-8 md:-top-16 lg:-top-24 lg:-bottom-20">
         <Lanyard
           frontImage="/card-front.png"
           backImage="/card-back.png"
