@@ -41,6 +41,7 @@ export interface LanyardProps {
   breeze?: number;
   interactive?: boolean;
   intro?: boolean;
+  onStillChange?: (still: boolean) => void;
   className?: string;
   style?: CSSProperties;
 }
@@ -308,6 +309,17 @@ const METALS: Record<string, { color: string; roughness: number }> = {
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+const STILL_ENERGY = 0.022;
+const MOVE_ENERGY = 0.05;
+const STILL_HOLD = 0.35;
+
+const motionEnergy = (sim: Simulation) => {
+  const { body, velocities } = sim;
+  let energy = body.velocity.lengthSq() + body.angular.lengthSq() * 0.3;
+  for (let i = 1; i < JOINTS; i++) energy += velocities[i].lengthSq() * 0.05;
+  return energy;
+};
 
 const parseColor = (value: string, fallback: Rgb): Rgb => {
   try {
@@ -864,9 +876,7 @@ const stepSimulation = (sim: Simulation, dt: number, physics: Physics, time: num
 
   if (grab) grab.from.copy(grab.target);
 
-  let energy = body.velocity.lengthSq() + body.angular.lengthSq() * 0.3;
-  for (let i = 1; i < JOINTS; i++) energy += velocities[i].lengthSq() * 0.05;
-  sim.calm = energy < 2e-4 ? sim.calm + dt : 0;
+  sim.calm = motionEnergy(sim) < 2e-4 ? sim.calm + dt : 0;
 };
 
 const Lanyard = ({
@@ -890,12 +900,14 @@ const Lanyard = ({
   breeze = 0.5,
   interactive = true,
   intro = true,
+  onStillChange,
   className = '',
   style
 }: LanyardProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const settingsRef = useRef<Settings | null>(null);
   const applyRef = useRef<(() => void) | null>(null);
+  const onStillChangeRef = useRef(onStillChange);
 
   // The animation loop reads the latest props from this ref without restarting WebGL.
   // eslint-disable-next-line react-hooks/refs -- React Bits writes the latest settings during render
@@ -923,6 +935,7 @@ const Lanyard = ({
   };
 
   useEffect(() => {
+    onStillChangeRef.current = onStillChange;
     applyRef.current?.();
   });
 
@@ -1050,7 +1063,31 @@ const Lanyard = ({
     let hovering = false;
     let press: Press | null = null;
     let imageToken = 0;
+    let still = false;
+    let stillHold = 0;
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
+    const notifyStill = (next: boolean) => {
+      if (next === still) return;
+      still = next;
+      onStillChangeRef.current?.(next);
+    };
+
+    const updateStill = (dt: number) => {
+      const energy = motionEnergy(sim);
+      if (sim.grab || energy > MOVE_ENERGY) {
+        stillHold = 0;
+        notifyStill(false);
+        return;
+      }
+      if (still) return;
+      if (energy < STILL_ENERGY) {
+        stillHold += dt;
+        if (stillHold >= STILL_HOLD) notifyStill(true);
+        return;
+      }
+      stillHold = 0;
+    };
 
     const paintFaces = () => {
       const s = settingsRef.current!;
@@ -1312,7 +1349,9 @@ const Lanyard = ({
         placeHanging(sim, layout, false);
       }
       render();
+      updateStill(dt);
       const resting = sim.calm > 1.2 && !sim.grab && current.breeze === 0;
+      if (resting) notifyStill(true);
       if (visible && !resting) raf = requestAnimationFrame(tick);
     };
 
@@ -1373,6 +1412,8 @@ const Lanyard = ({
       canvas.setPointerCapture?.(event.pointerId);
       setCursor('grabbing');
       event.preventDefault();
+      stillHold = 0;
+      notifyStill(false);
       start();
     };
 

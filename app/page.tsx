@@ -1,9 +1,12 @@
 import { AboutNotes } from "@/components/AboutNotes";
 import { Button } from "@/components/Button";
+import { Footer } from "@/components/Footer";
 import { HeroLanyard } from "@/components/HeroLanyard";
 import Lanyard from "@/components/Lanyard/Lanyard";
+import { Navbar } from "@/components/Navbar";
 import { SectionHeader } from "@/components/SectionHeader";
 import { SideProjectCard } from "@/components/SideProjectCard";
+import { LandingTicker } from "@/components/TextLoop/LandingTicker";
 import { Timeline } from "@/components/Timeline";
 
 const sideProjects = [
@@ -63,91 +66,90 @@ const timelines = [
 export default function Home() {
   return (
     <>
-      <header className="border-b border-line">
-        <nav className="mx-auto flex h-16 w-full max-w-nav items-center justify-between px-6 md:px-8">
-          ...
-        </nav>
-      </header>
-      <main className="mx-auto w-full px-6 md:px-8 max-w-content">
-        <section className="relative grid items-center gap-12 py-24 lg:grid-cols-[minmax(0,1fr)_auto]">
-          <div>
-            <h1 className="font-display text-display text-ink">
-              Always curious.
-              <br />
-              Always building.
-            </h1>
-
-            <p className="mt-6 max-w-md font-sans text-body text-muted">
-              A Full Stack Developer who enjoys building things, experimenting
-              with technology, and turning ideas into software that solves real
-              problems.
-            </p>
-
-            <Button href="#projects" className="mt-8">
-              Explore my work
-            </Button>
-          </div>
-          <HeroLanyard />
-        </section>
-
-        <section className="py-12">
-          <SectionHeader
-            label="01 / TECHNICAL PROFILE"
-            action={
-              <Button href="#" variant="secondary">
-                View all
-              </Button>
-            }
-          />
-
-          <div className="grid items-start gap-10 lg:grid-cols-[minmax(22rem,1fr)_auto] lg:gap-8">
+      <Navbar />
+      <main>
+        <div className="mx-auto w-full px-6 md:px-8 max-w-content">
+          <section
+            id="home"
+            className="relative grid scroll-mt-24 items-center gap-12 py-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:py-24"
+          >
             <div>
-              <h2 className="font-display text-heading text-ink">
-                A little about me.
-              </h2>
+              <h1 className="font-display text-display text-ink">
+                Always curious.
+                <br />
+                Always building.
+              </h1>
 
-              <p className="mt-6 max-w-[280px] font-sans text-body text-muted">
-                A little about what I do, what I love, and what keeps me
-                curious.
+              <p className="mt-6 max-w-md font-sans text-body text-muted">
+                A Full Stack Developer who enjoys building things, experimenting
+                with technology, and turning ideas into software that solves
+                real problems.
               </p>
-            </div>
 
-            <div className="flex h-auto items-center justify-center py-4 lg:h-[412px] lg:py-0">
-              <AboutNotes />
-            </div>
-          </div>
-        </section>
-
-        <section id="projects" className="py-12">
-          <SectionHeader
-            label="02 / Things I've made"
-            action={
-              <Button href="#" variant="secondary">
-                View all
+              <Button href="#projects" className="mt-8">
+                Explore my work
               </Button>
-            }
-          />
+            </div>
+            <HeroLanyard />
+          </section>
+        </div>
 
-          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-            {sideProjects.map((project) => (
-              <SideProjectCard key={project.title} {...project} />
-            ))}
-          </div>
-        </section>
+        <LandingTicker />
 
-        <section className="py-12">
-          <SectionHeader
-            label="03 / Experience & Timeline "
-            action={
-              <Button href="#" variant="secondary">
-                View CV
-              </Button>
-            }
-          />
+        <div className="mx-auto w-full px-6 md:px-8 max-w-content">
+          <section className="py-8 md:py-10 lg:py-12">
+            <SectionHeader label="01 / TECHNICAL PROFILE" />
 
-          <Timeline items={timelines} />
-        </section>
+            <div className="grid items-start gap-10 lg:grid-cols-[minmax(22rem,1fr)_auto] lg:gap-8">
+              <div>
+                <h2 className="font-display text-heading text-ink">
+                  A little about me.
+                </h2>
+
+                <p className="mt-6 max-w-[280px] font-sans text-body text-muted">
+                  A little about what I do, what I love, and what keeps me
+                  curious.
+                </p>
+              </div>
+
+              <div className="flex h-auto items-center justify-center py-4 lg:h-[412px] lg:py-0">
+                <AboutNotes />
+              </div>
+            </div>
+          </section>
+
+          <section id="projects" className="scroll-mt-24 py-8 md:py-10 lg:py-12">
+            <SectionHeader
+              label="02 / Things I've made"
+              action={
+                <Button href="#" variant="secondary">
+                  View all
+                </Button>
+              }
+            />
+
+            <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+              {sideProjects.map((project) => (
+                <SideProjectCard key={project.title} {...project} />
+              ))}
+            </div>
+          </section>
+
+          <section id="experience" className="scroll-mt-24 py-8 md:py-10 lg:py-12">
+            <SectionHeader
+              label="03 / Experience & Timeline "
+              action={
+                <Button href="#" variant="secondary">
+                  View CV
+                </Button>
+              }
+            />
+
+            <Timeline items={timelines} />
+          </section>
+        </div>
       </main>
+      <Footer />
     </>
   );
 }

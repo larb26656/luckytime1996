@@ -31,17 +31,17 @@ body {
   --color-background: var(--color-canvas);
   --color-foreground: var(--color-ink);
 
-  --text-display: 4rem;
+  --text-display: clamp(2.25rem, 1rem + 6.25vw, 4rem);
   --text-display--line-height: normal;
   --text-display--letter-spacing: -0.07em;
   --text-display--font-weight: 900;
 
-  --text-heading: 2.5rem;
+  --text-heading: clamp(1.75rem, 1.214rem + 2.679vw, 2.5rem);
   --text-heading--line-height: normal;
   --text-heading--letter-spacing: -0.07em;
   --text-heading--font-weight: 900;
 
-  --text-label-heading: 1rem;
+  --text-label-heading: clamp(0.875rem, 0.786rem + 0.446vw, 1rem);
   --text-label-heading--line-height: normal;
   --text-label-heading--font-weight: 900;
 
