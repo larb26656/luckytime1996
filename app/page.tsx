@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { AboutNotes } from "@/components/AboutNotes";
 import { Button } from "@/components/Button";
 import { ContactSection } from "@/components/ContactSection";
@@ -170,14 +169,18 @@ export default function Home() {
             id="experience"
             className="scroll-mt-24 py-8 md:py-10 lg:py-12"
           >
-            <SectionHeader
-              label="03 / Experience & Timeline "
-              action={
-                <Button href="#" variant="secondary" className="hidden lg:inline-flex">
-                  View CV
-                </Button>
-              }
-            />
+            <div className="[&>div]:mb-4 [&_p]:uppercase lg:[&>div]:mb-10 lg:[&_p]:normal-case">
+              <SectionHeader
+                label="03 / Experience & Timeline "
+                action={
+                  <span className="hidden lg:block">
+                    <Button href="#" variant="secondary">
+                      View CV
+                    </Button>
+                  </span>
+                }
+              />
+            </div>
 
             <div className="relative mb-8 flex items-center lg:hidden">
               <h2 className="font-display text-[clamp(2.5rem,11vw,3rem)] leading-none font-black tracking-[-0.07em] text-ink">
@@ -185,11 +188,14 @@ export default function Home() {
               </h2>
               <div aria-hidden="true" className="relative ml-4 h-12 w-12 shrink-0 rotate-12 bg-[#fff1ba] shadow-md">
                 <span className="absolute -top-1.5 left-3 h-3 w-7 bg-[#edc6c5]/80" />
-                <Image src="/clover.png" alt="" width={32} height={32} className="absolute inset-2 h-8 w-8 object-contain opacity-80" />
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.2" className="absolute inset-2 h-8 w-8">
+                  <path d="M16 12C10 4 5 10 10 15C2 17 5 23 12 21C11 29 17 30 18 22C24 28 29 23 23 18C31 14 27 8 20 12C19 5 13 5 16 12Z" />
+                  <path d="M17 20l-2 7" />
+                </svg>
               </div>
             </div>
             <Timeline items={timelines} />
-            <Button href="#" variant="secondary" className="mt-3 flex h-12 w-full justify-center text-base lg:hidden">
+            <Button href="#" variant="secondary" className="mt-3 flex h-12 w-full justify-center !text-base lg:hidden">
               View CV
             </Button>
           </section>
