@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+html,
+body {
+  overflow-x: clip;
+}
+
+.connect-hand-left {
+  --connect-shift: -3rem;
+}
+
+.connect-hand-right {
+  --connect-shift: 3rem;
+}
+
+@media (min-width: 80rem) {
+  .connect-hand-left {
+    --connect-shift: -5rem;
+  }
+
+  .connect-hand-right {
+    --connect-shift: 5rem;
+  }
+}
+
+@keyframes connect-hand-in {
+  from {
+    transform: translateX(var(--connect-shift));
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .connect-hand-left,
+  .connect-hand-right {
+    transform: translateX(var(--connect-shift));
+  }
+
+  #contact[data-entered="true"] .connect-hand-left,
+  #contact[data-entered="true"] .connect-hand-right {
+    transform: translateX(0);
+    animation: connect-hand-in 0.8s ease-out both;
+  }
+}
+
+@theme inline static {
+  --font-sans: var(--font-ibm-plex-sans);
+  --font-display: var(--font-inter);
+  --font-pixel: var(--font-pixelify-sans);
+}
+
+@theme static {
+  --color-canvas: #fbfaf6;
+  --color-ink: #000000;
+  --color-muted: #6c6d67;
+  --color-accent: #3f33cf;
+  --color-line: #e8e8e8;
+  --color-surface: #f6f5f0;
+  --color-note-yellow: #f2dc8a;
+  --color-note-sage: #b8cbb3;
+  --color-note-blue: #c0d5e3;
+  --color-note-peach: #e9c0ac;
+  --color-note-cream: #e8e3d6;
+  --color-note-yellow-dark: #dac67c;
+  --color-note-sage-dark: #a6b7a1;
+  --color-note-blue-dark: #adc0cc;
+  --color-note-peach-dark: #d2ad9b;
+  --color-note-cream-dark: #d1ccc1;
+  --color-background: var(--color-canvas);
+  --color-foreground: var(--color-ink);
+
+  --text-display: clamp(2.25rem, 1rem + 6.25vw, 4rem);
+  --text-display--line-height: normal;
+  --text-display--letter-spacing: -0.07em;
+  --text-display--font-weight: 900;
+
+  --text-heading: clamp(1.75rem, 1.214rem + 2.679vw, 2.5rem);
+  --text-heading--line-height: normal;
+  --text-heading--letter-spacing: -0.07em;
+  --text-heading--font-weight: 900;
+
+  --text-label-heading: clamp(0.875rem, 0.786rem + 0.446vw, 1rem);
+  --text-label-heading--line-height: normal;
+  --text-label-heading--font-weight: 900;
+
+  --text-body: 0.875rem;
+  --text-body--line-height: normal;
+
+  --text-label: 0.875rem;
+  --text-label--line-height: normal;
+
+  --tracking-display: -0.07em;
+
+  --container-content: 64rem;
+  --container-nav: 64rem;
+
+  --radius-shot: 1rem;
+}
