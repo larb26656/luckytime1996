@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { AboutNotes } from "@/components/AboutNotes";
 import { Button } from "@/components/Button";
 import { ContactSection } from "@/components/ContactSection";
@@ -172,13 +173,25 @@ export default function Home() {
             <SectionHeader
               label="03 / Experience & Timeline "
               action={
-                <Button href="#" variant="secondary">
+                <Button href="#" variant="secondary" className="hidden lg:inline-flex">
                   View CV
                 </Button>
               }
             />
 
+            <div className="relative mb-8 flex items-center lg:hidden">
+              <h2 className="font-display text-[clamp(2.5rem,11vw,3rem)] leading-none font-black tracking-[-0.07em] text-ink">
+                My journey.
+              </h2>
+              <div aria-hidden="true" className="relative ml-4 h-12 w-12 shrink-0 rotate-12 bg-[#fff1ba] shadow-md">
+                <span className="absolute -top-1.5 left-3 h-3 w-7 bg-[#edc6c5]/80" />
+                <Image src="/clover.png" alt="" width={32} height={32} className="absolute inset-2 h-8 w-8 object-contain opacity-80" />
+              </div>
+            </div>
             <Timeline items={timelines} />
+            <Button href="#" variant="secondary" className="mt-3 flex h-12 w-full justify-center text-base lg:hidden">
+              View CV
+            </Button>
           </section>
         </div>
 

@@ -11,31 +11,31 @@ export type TimelineProps = {
 function TimelineEntry({
   item,
   isLast,
+  isCurrent,
 }: {
   item: TimelineItem;
   isLast: boolean;
+  isCurrent: boolean;
 }) {
   return (
-    <li className="flex gap-2 lg:ml-32 lg:gap-6">
-      <p className="w-25 shrink-0 whitespace-nowrap font-sans text-body text-muted lg:w-27">
+    <li className="relative flex gap-4 pb-7 pl-6 lg:ml-32 lg:gap-6 lg:pb-0 lg:pl-0">
+      <p className={`absolute left-6 top-0 font-pixel text-base leading-5 lg:static lg:w-27 lg:shrink-0 lg:whitespace-nowrap lg:font-sans lg:text-body lg:leading-normal lg:text-muted ${isCurrent ? "rounded-full bg-[#fff1ba] px-2 lg:rounded-none lg:bg-transparent lg:px-0" : ""}`}>
         {item.duration}
       </p>
 
       <div
         aria-hidden="true"
-        className="relative flex w-2 shrink-0 justify-center"
+        className="absolute bottom-0 left-0 top-0 flex w-2 justify-center lg:relative lg:w-2 lg:shrink-0"
       >
-        <span className="relative z-10 mt-2 h-2 w-2 rounded-full bg-ink" />
-        {isLast ? null : (
-          <span className="absolute top-4 bottom-0 w-1 bg-line" />
-        )}
+        <span className="relative z-10 mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-ink lg:mt-2 lg:h-2 lg:w-2" />
+        <span className={`absolute top-3 bottom-0 w-0.5 bg-[#dedbd8] lg:top-4 lg:w-1 lg:bg-line ${isLast ? "lg:hidden" : ""}`} />
       </div>
 
-      <div>
-        <h3 className="mb-2 font-display text-label-heading text-ink">
+      <div className="min-w-0 pt-7 lg:pt-0">
+        <h3 className="mb-1 font-display text-[22px] leading-[1.08] font-black tracking-[-0.04em] text-ink lg:mb-2 lg:text-label-heading lg:tracking-normal">
           {item.title}
         </h3>
-        <p className="mb-10 font-sans text-body text-muted">{item.description}</p>
+        <p className="font-sans text-base leading-[1.25] text-[#5b5353] lg:mb-10 lg:text-body lg:leading-normal lg:text-muted">{item.description}</p>
       </div>
     </li>
   );
@@ -49,6 +49,7 @@ export function Timeline({ items }: TimelineProps) {
           key={`${item.duration}-${item.title}`}
           item={item}
           isLast={index === items.length - 1}
+          isCurrent={index === 0}
         />
       ))}
     </ol>
