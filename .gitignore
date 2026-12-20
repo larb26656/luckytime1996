@@ -17,11 +17,8 @@
 /.next/
 /out/
 
-# OpenNext / Wrangler
-/.open-next/
+# wrangler pages preview
 /.wrangler/
-.dev.vars*
-cloudflare-env.d.ts
 
 # production
 /build
