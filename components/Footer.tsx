@@ -1,4 +1,5 @@
 import { BrandLogo } from "@/components/BrandLogo";
+import { ArrowUpRight } from "@/components/ArrowUpRight";
 
 const socialLinks = [
   { label: "Github", href: "https://github.com/larb26656" },
@@ -25,7 +26,7 @@ export function Footer() {
                     : {})}
                 >
                   {link.label}
-                  <span aria-hidden="true">↗</span>
+                  <ArrowUpRight />
                 </a>
               </li>
             ))}

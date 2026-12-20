@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowUpRight } from "@/components/ArrowUpRight";
 import type {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
@@ -58,7 +59,7 @@ export function Button({
   const content = (
     <>
       {children}
-      {arrow ? <span aria-hidden="true">↗</span> : null}
+      {arrow ? <ArrowUpRight /> : null}
     </>
   );
 
