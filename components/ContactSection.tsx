@@ -15,7 +15,7 @@ export function ContactSection() {
           className="connect-hand-left pointer-events-none absolute top-0 left-0 hidden w-[min(33%,calc((100%-27rem)/2))] xl:block min-[1400px]:w-[min(36%,calc((100%-24rem)/2+1rem))]"
         >
           <Image
-            src="/connect-hand-left.png"
+            src="/connect-hand-left-mobile.svg"
             alt=""
             width={578}
             height={442}
@@ -28,7 +28,7 @@ export function ContactSection() {
           className="connect-hand-right pointer-events-none absolute top-40 right-0 hidden w-[min(33%,calc((100%-26rem)/2))] xl:block"
         >
           <Image
-            src="/connect-hand-right.png"
+            src="/connect-hand-right-mobile.svg"
             alt=""
             width={574}
             height={369}
