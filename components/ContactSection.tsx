@@ -12,7 +12,7 @@ export function ContactSection() {
       <div className="relative mx-auto w-full max-w-[90rem] overflow-x-clip">
         <div
           aria-hidden="true"
-          className="connect-hand-left pointer-events-none absolute top-0 left-0 hidden w-[min(33%,calc((100%-27rem)/2))] xl:block min-[1400px]:w-[min(36%,calc((100%-24rem)/2+1rem))]"
+          className="connect-hand-left pointer-events-none absolute top-0 left-0 hidden aspect-[578/442] w-[min(33%,calc((100%-27rem)/2))] xl:block min-[1400px]:w-[min(36%,calc((100%-24rem)/2+1rem))]"
         >
           <Image
             src="/connect-ascii-left.png"
@@ -20,12 +20,12 @@ export function ContactSection() {
             width={1000}
             height={470}
             unoptimized
-            className="h-auto w-full"
+            className="absolute top-[19.5%] left-0 h-[80.5%] w-[112%] max-w-none"
           />
         </div>
         <div
           aria-hidden="true"
-          className="connect-hand-right pointer-events-none absolute top-40 right-0 hidden w-[min(33%,calc((100%-26rem)/2))] xl:block"
+          className="connect-hand-right pointer-events-none absolute top-40 right-0 hidden aspect-[574/369] w-[min(33%,calc((100%-26rem)/2))] xl:block"
         >
           <Image
             src="/connect-ascii-right.png"
@@ -33,7 +33,7 @@ export function ContactSection() {
             width={1000}
             height={470}
             unoptimized
-            className="h-auto w-full"
+            className="absolute top-0 right-0 h-full w-[107%] max-w-none"
           />
         </div>
         <div className="relative z-10 mx-auto flex w-full max-w-content flex-col items-center px-6 pt-16 pb-16 md:px-8 md:pt-20 md:pb-20 xl:min-h-[42rem] xl:pt-52 xl:pb-28 [@media(max-height:32rem)]:pt-10">
