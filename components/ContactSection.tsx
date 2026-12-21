@@ -46,7 +46,7 @@ export function ContactSection() {
             className="pointer-events-none -mx-6 mb-8 flex w-[calc(100%+3rem)] items-end justify-between md:-mx-8 md:w-[calc(100%+4rem)] xl:hidden"
           >
             <Image
-              src="/connect-hand-left.png"
+              src="/connect-hand-left-mobile.svg"
               alt=""
               width={578}
               height={442}
@@ -54,7 +54,7 @@ export function ContactSection() {
               className="connect-hand-left h-auto w-[min(42vw,11rem)] md:w-[min(34vw,16rem)]"
             />
             <Image
-              src="/connect-hand-right.png"
+              src="/connect-hand-right-mobile.svg"
               alt=""
               width={574}
               height={369}
