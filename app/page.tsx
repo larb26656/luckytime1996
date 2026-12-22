@@ -98,7 +98,7 @@ export default function Home() {
         <div className="mx-auto w-full px-6 md:px-8 max-w-content">
           <section
             id="home"
-            className="relative grid scroll-mt-24 items-center gap-6 py-8 md:gap-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:py-24"
+            className="relative grid scroll-mt-24 items-center gap-6 py-8 md:py-16 lg:gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:py-24"
           >
             <div>
               <h1 className="font-display text-display text-ink">

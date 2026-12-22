@@ -1,10 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import Lanyard from "@/components/Lanyard/Lanyard";
-
-const DESKTOP_QUERY = "(min-width: 1024px)";
 
 const FLOATS = [
   {
@@ -20,35 +18,16 @@ const FLOATS = [
   {
     id: "sticker",
     label: "",
-    className: "left-[81%] top-[-12%] w-[34%]",
+    className: "left-[84%] top-[-12%] w-[34%]",
   },
 ] as const;
 
-function subscribe(onStoreChange: () => void) {
-  const media = window.matchMedia(DESKTOP_QUERY);
-  media.addEventListener("change", onStoreChange);
-  return () => media.removeEventListener("change", onStoreChange);
-}
-
-function getDesktopSnapshot() {
-  return window.matchMedia(DESKTOP_QUERY).matches;
-}
-
-function getServerSnapshot() {
-  return true;
-}
-
 export function HeroLanyard() {
-  const isDesktop = useSyncExternalStore(
-    subscribe,
-    getDesktopSnapshot,
-    getServerSnapshot,
-  );
   const [still, setStill] = useState(false);
 
   return (
-    <div className="relative order-first mx-auto h-[520px] w-full lg:order-last lg:mx-0 lg:h-[400px] lg:w-[320px]">
-      <div className="absolute inset-0 z-10 -inset-x-120 -top-8 md:-top-16 lg:-top-24 lg:-bottom-20">
+    <div className="relative order-first mx-auto h-[420px] w-full lg:order-last lg:mx-0 lg:h-[400px] lg:w-[320px]">
+      <div className="absolute -inset-x-120 -top-8 z-10 h-[552px] md:-top-16 md:h-[584px] lg:-top-24 lg:h-[576px]">
         <Lanyard
           frontImage="/card-front.png"
           backImage="/card-back.png"
@@ -64,7 +43,7 @@ export function HeroLanyard() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-20 overflow-visible"
       >
-        <div className="absolute left-1/2 top-[162px] h-[260px] w-[185px] -translate-x-1/2 lg:top-[84px] lg:h-[288px] lg:w-[205px]">
+        <div className="absolute left-1/2 top-[142px] h-[276px] w-[196px] -translate-x-1/2 md:top-[120px] md:h-[288px] md:w-[205px] lg:top-[84px]">
           {FLOATS.map((item) => (
             <div
               key={item.id}
