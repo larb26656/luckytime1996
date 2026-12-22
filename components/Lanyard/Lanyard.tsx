@@ -310,9 +310,9 @@ const METALS: Record<string, { color: string; roughness: number }> = {
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-const STILL_ENERGY = 0.022;
+const STILL_ENERGY = 0.03;
 const MOVE_ENERGY = 0.05;
-const STILL_HOLD = 0.35;
+const STILL_HOLD = 0.18;
 
 const motionEnergy = (sim: Simulation) => {
   const { body, velocities } = sim;
