@@ -312,7 +312,7 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 const STILL_ENERGY = 0.022;
 const MOVE_ENERGY = 0.05;
-const STILL_HOLD = 0.35;
+const STILL_HOLD = 0.2;
 
 const motionEnergy = (sim: Simulation) => {
   const { body, velocities } = sim;
