@@ -18,7 +18,7 @@ const FLOATS = [
   {
     id: "sticker",
     label: "",
-    className: "left-[81%] top-[-12%] w-[34%]",
+    className: "left-[84%] top-[-12%] w-[34%]",
   },
 ] as const;
 
