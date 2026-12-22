@@ -12,23 +12,23 @@ export function ContactSection() {
       <div className="relative mx-auto w-full max-w-[90rem] overflow-x-clip">
         <div
           aria-hidden="true"
-          className="connect-hand-left pointer-events-none absolute top-0 left-0 hidden aspect-[578/442] w-[min(33%,calc((100%-27rem)/2))] xl:block min-[1400px]:w-[min(36%,calc((100%-24rem)/2+1rem))]"
+          className="connect-hand-left pointer-events-none absolute top-20 left-0 hidden aspect-[578/442] w-[min(33%,calc((100%-27rem)/2))] xl:block min-[1400px]:w-[min(36%,calc((100%-24rem)/2+1rem))]"
         >
           <Image
-            src="/connect-ascii-left.png"
+            src="/ascii-hand-left.webp"
             alt=""
             width={1000}
             height={470}
             unoptimized
-            className="absolute top-[19.5%] left-0 h-[80.5%] w-[112%] max-w-none"
+            className="absolute top-0 left-0 h-[80.5%] w-[112%] max-w-none"
           />
         </div>
         <div
           aria-hidden="true"
-          className="connect-hand-right pointer-events-none absolute top-40 right-0 hidden aspect-[574/369] w-[min(33%,calc((100%-26rem)/2))] xl:block"
+          className="connect-hand-right pointer-events-none absolute top-50 right-0 hidden aspect-[574/369] w-[min(33%,calc((100%-26rem)/2))] xl:block"
         >
           <Image
-            src="/connect-ascii-right.png"
+            src="/ascii-hand-right.webp"
             alt=""
             width={1000}
             height={470}
@@ -46,7 +46,7 @@ export function ContactSection() {
             className="pointer-events-none -mx-6 mb-8 flex w-[calc(100%+3rem)] items-end justify-between md:-mx-8 md:w-[calc(100%+4rem)] xl:hidden"
           >
             <Image
-              src="/connect-ascii-left.png"
+              src="/ascii-hand-left.webp"
               alt=""
               width={1000}
               height={470}
@@ -54,7 +54,7 @@ export function ContactSection() {
               className="connect-hand-left h-auto w-[min(42vw,11rem)] md:w-[min(34vw,16rem)]"
             />
             <Image
-              src="/connect-ascii-right.png"
+              src="/ascii-hand-right.webp"
               alt=""
               width={1000}
               height={470}

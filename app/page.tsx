@@ -152,9 +152,11 @@ export default function Home() {
             <SectionHeader
               label="02 / Things I've made"
               action={
-                <Button href="#" variant="secondary">
-                  View all
-                </Button>
+                <span className="hidden lg:block">
+                  <Button href="#" variant="secondary">
+                    View all
+                  </Button>
+                </span>
               }
             />
 
@@ -163,32 +165,37 @@ export default function Home() {
                 <SideProjectCard key={project.title} {...project} />
               ))}
             </div>
+
+            <Button
+              href="#"
+              variant="secondary"
+              className="mt-5 w-full justify-center lg:hidden"
+            >
+              View all
+            </Button>
           </section>
 
           <section
             id="experience"
             className="scroll-mt-24 py-8 md:py-10 lg:py-12"
           >
-            <div className="[&>div]:mb-4 [&_p]:uppercase lg:[&>div]:mb-10 lg:[&_p]:normal-case">
-              <SectionHeader
-                label="03 / Experience & Timeline "
-                action={
-                  <span className="hidden lg:block">
-                    <Button href="#" variant="secondary">
-                      View CV
-                    </Button>
-                  </span>
-                }
-              />
-            </div>
+            <SectionHeader
+              label="03 / Experience & Timeline"
+              action={
+                <span className="hidden lg:block">
+                  <Button href="#" variant="secondary">
+                    View CV
+                  </Button>
+                </span>
+              }
+            />
 
-            <div className="mb-8">
-              <h2 className="font-display text-[clamp(2.5rem,11vw,3rem)] leading-none font-black tracking-[-0.07em] text-ink lg:text-heading lg:tracking-normal">
-                My journey.
-              </h2>
-            </div>
             <Timeline items={timelines} />
-            <Button href="#" variant="secondary" className="mt-3 flex h-12 w-full justify-center !text-base lg:hidden">
+            <Button
+              href="#"
+              variant="secondary"
+              className="mt-5 w-full justify-center lg:hidden"
+            >
               View CV
             </Button>
           </section>
