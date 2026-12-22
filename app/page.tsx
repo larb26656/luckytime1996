@@ -32,7 +32,6 @@ const sideProjects = [
     imageSrc: "/projects/my-feed.png",
     imageAlt: "My feed showing the main reading stream and Source navigation",
     tags: ["React", "Go", "Self-hosted"],
-    demoHref: "https://my-feed.luckytime1996.dev",
     githubHref: "https://github.com/larb26656/my-feed",
   },
   {
