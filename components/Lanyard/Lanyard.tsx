@@ -1065,11 +1065,13 @@ const Lanyard = ({
     let imageToken = 0;
     let still = false;
     let stillHold = 0;
+    let introSettling = false;
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
 
     const notifyStill = (next: boolean) => {
       if (next === still) return;
       still = next;
+      if (next) introSettling = false;
       onStillChangeRef.current?.(next);
     };
 
@@ -1165,6 +1167,7 @@ const Lanyard = ({
       if (framingKey !== applied.framingKey) {
         frameView();
         if (!placed) {
+          introSettling = s.intro && !reducedMotion;
           placeHanging(sim, layout, s.intro && !reducedMotion);
           placed = true;
         } else if (layoutKey !== applied.layoutKey) {
@@ -1313,7 +1316,7 @@ const Lanyard = ({
       const gravity = 40 * clamp(s.gravity, 0, 3);
       const weight = Math.max(gravity, 20);
       const springy = clamp(s.elasticity, 0, 1);
-      const settle = clamp(s.damping, 0, 1);
+      const settle = introSettling && !sim.grab ? Math.max(clamp(s.damping, 0, 1), 0.8) : clamp(s.damping, 0, 1);
       return {
         gravity,
         hold: weight * mix(2.2, 5.5, springy),
@@ -1409,6 +1412,7 @@ const Lanyard = ({
         target: hit.point.clone()
       };
       press = { x: event.clientX, y: event.clientY, time: performance.now(), point: hit.point.clone() };
+      introSettling = false;
       canvas.setPointerCapture?.(event.pointerId);
       setCursor('grabbing');
       event.preventDefault();
