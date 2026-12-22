@@ -28,7 +28,7 @@ const sideProjects = [
   {
     title: "My feed",
     description:
-      "A self-hosted reader that brings RSS Sources and links you collect into one place. Read Entries, track what is unread, and bookmark favorites in Saved.",
+      "A self-hosted feed reader that brings your favorite sources, including RSS, Medium, Bluesky, and YouTube, into one place. Build a feed that’s yours.",
     imageSrc: "/projects/my-feed.png",
     imageAlt: "My feed showing the main reading stream and Source navigation",
     tags: ["React", "Go", "Self-hosted"],
