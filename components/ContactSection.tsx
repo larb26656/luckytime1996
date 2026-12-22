@@ -59,7 +59,7 @@ export function ContactSection() {
               width={1000}
               height={470}
               unoptimized
-              className="connect-hand-right h-auto w-[min(42vw,11rem)] md:w-[min(34vw,16rem)]"
+              className="connect-hand-right relative top-2 h-auto w-[min(42vw,11rem)] md:w-[min(34vw,16rem)]"
             />
           </div>
           <Button href="mailto:larb26656@gmail.com">Say hello</Button>
