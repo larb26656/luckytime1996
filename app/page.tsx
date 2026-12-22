@@ -98,7 +98,7 @@ export default function Home() {
         <div className="mx-auto w-full px-6 md:px-8 max-w-content">
           <section
             id="home"
-            className="relative grid scroll-mt-24 items-center gap-12 py-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:py-24"
+            className="relative grid scroll-mt-24 items-center gap-6 py-8 md:gap-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_auto] lg:py-24"
           >
             <div>
               <h1 className="font-display text-display text-ink">
@@ -169,16 +169,28 @@ export default function Home() {
             id="experience"
             className="scroll-mt-24 py-8 md:py-10 lg:py-12"
           >
-            <SectionHeader
-              label="03 / Experience & Timeline "
-              action={
-                <Button href="#" variant="secondary">
-                  View CV
-                </Button>
-              }
-            />
+            <div className="[&>div]:mb-4 [&_p]:uppercase lg:[&>div]:mb-10 lg:[&_p]:normal-case">
+              <SectionHeader
+                label="03 / Experience & Timeline "
+                action={
+                  <span className="hidden lg:block">
+                    <Button href="#" variant="secondary">
+                      View CV
+                    </Button>
+                  </span>
+                }
+              />
+            </div>
 
+            <div className="mb-8">
+              <h2 className="font-display text-[clamp(2.5rem,11vw,3rem)] leading-none font-black tracking-[-0.07em] text-ink lg:text-heading lg:tracking-normal">
+                My journey.
+              </h2>
+            </div>
             <Timeline items={timelines} />
+            <Button href="#" variant="secondary" className="mt-3 flex h-12 w-full justify-center !text-base lg:hidden">
+              View CV
+            </Button>
           </section>
         </div>
 
