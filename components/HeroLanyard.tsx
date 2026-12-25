@@ -31,7 +31,7 @@ export function HeroLanyard() {
         <Lanyard
           frontImage="/card-front.png"
           backImage="/card-back.png"
-          cardColor="#fbfaf6"
+          cardColor="#ffffff"
           strapColor="#111111"
           finish="matte"
           strapLength={0.6}

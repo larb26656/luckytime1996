@@ -53,7 +53,7 @@ body {
 }
 
 @theme static {
-  --color-canvas: #fbfaf6;
+  --color-canvas: #ffffff;
   --color-ink: #000000;
   --color-muted: #6c6d67;
   --color-accent: #3f33cf;
